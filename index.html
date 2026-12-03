@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,16 +10,80 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="intro-active">
+
+<!-- ========== STARTUP ANIMATION ========== -->
+<section id="startup-screen" class="startup-screen" aria-label="THE PAIN MD is starting">
+  <div class="startup-inner">
+    <div class="startup-orbit startup-orbit-one"></div>
+    <div class="startup-orbit startup-orbit-two"></div>
+
+    <div class="startup-kicker">SYSTEM INITIALIZATION</div>
+
+    <h1 class="startup-logo" aria-label="THE PAIN MD">
+      <span>T</span><span>H</span><span>E</span><i></i>
+      <span>P</span><span>A</span><span>I</span><span>N</span><i></i>
+      <span>M</span><span>D</span>
+    </h1>
+
+    <div class="startup-underline"><span></span></div>
+    <p class="startup-status">POWERING UP THE EXPERIENCE</p>
+  </div>
+</section>
+
+<!-- ========== WELCOME SCREEN ========== -->
+<section id="welcome-screen" class="welcome-screen" hidden>
+  <div class="welcome-grid"></div>
+
+  <div class="welcome-card">
+    <div class="welcome-topline">
+      <span></span> OFFICIAL PLATFORM <span></span>
+    </div>
+
+    <div class="welcome-emblem">P<span>MD</span></div>
+
+    <p class="welcome-overline">WHATSAPP MULTI-DEVICE PLATFORM</p>
+
+    <h1>
+      WELCOME TO<br>
+      <span>THE PAIN MD</span>
+    </h1>
+
+    <div class="welcome-rule"><span></span></div>
+
+    <p class="welcome-description">
+      Your gateway to THE PAIN MD. Connect your WhatsApp
+      session, explore deployment resources, access support
+      and discover everything available on the platform.
+    </p>
+
+    <p class="welcome-note">
+      Built to make your bot experience simple, connected and accessible.
+    </p>
+
+    <button id="enter-site" class="welcome-button" type="button">
+      <span>ENTER THE PAIN MD</span>
+      <b>↗</b>
+    </button>
+
+    <div class="welcome-footer">— POWERED BY THE PAIN —</div>
+  </div>
+</section>
+
+<!-- ========== EXISTING HOMEPAGE ========== -->
+<div id="site-home" hidden>
+
 <header class="navbar">
   <a class="brand" href="index.html">
     <span class="brand-icon">P</span>THE <strong>PAIN</strong> MD
   </a>
+
   <nav class="nav-links">
     <a class="active" href="index.html">HOME</a>
     <a href="about.html">ABOUT</a>
     <a href="support.html">SUPPORT</a>
   </nav>
+
   <a class="nav-button" href="session.html">CONNECT BOT</a>
 </header>
 
@@ -26,11 +91,14 @@
   <section class="hero">
     <div class="hero-content">
       <span class="eyebrow">WHATSAPP MULTI-DEVICE PLATFORM</span>
+
       <h1>WELCOME TO<br><span>THE PAIN MD</span></h1>
+
       <p>
         A powerful WhatsApp bot experience. Connect your WhatsApp account
         and explore THE PAIN MD.
       </p>
+
       <div class="hero-actions">
         <a href="session.html" class="primary-button">START SESSION</a>
         <a href="#services" class="secondary-button">EXPLORE</a>
@@ -116,5 +184,9 @@
   <p>POWERED BY —͟͟͞͞𝐓𝐇𝐄 ➪ 𝐏𝐀𝐈𝐍 ᭄ ✦𝐓𝐃𝐋✦</p>
   <small>© <span class="current-year"></span> THE PAIN MD. All rights reserved.</small>
 </footer>
+
+</div>
+<!-- ========== END HOMEPAGE ========== -->
+
 </body>
 </html>

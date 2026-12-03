@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -31,6 +32,10 @@ body {
   color: var(--white);
   font-family: var(--font);
   overflow-x: hidden;
+}
+
+body.intro-active {
+  overflow: hidden;
 }
 
 a {
@@ -913,6 +918,486 @@ input {
 
   .hero h1 {
     font-size: 36px;
+  }
+}
+
+/* ==========================================================
+   THE PAIN MD — CINEMATIC STARTUP + WELCOME INTRO
+   ========================================================== */
+
+.startup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(92, 37, 157, .19), transparent 38%),
+    radial-gradient(ellipse at 50% 110%, rgba(117, 32, 210, .12), transparent 48%),
+    #05040a;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .65s ease, visibility .65s ease;
+}
+
+.startup-screen::before,
+.startup-screen::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(82vw, 760px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(173, 111, 255, .28), transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.startup-screen::after {
+  width: 1px;
+  height: min(68vh, 500px);
+  background: linear-gradient(180deg, transparent, rgba(173, 111, 255, .15), transparent);
+}
+
+.startup-inner {
+  position: relative;
+  z-index: 1;
+  width: min(94%, 850px);
+  text-align: center;
+  animation: startupContentIn .7s ease both;
+}
+
+.startup-kicker,
+.startup-status {
+  color: rgba(207, 181, 255, .64);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.startup-kicker {
+  margin-bottom: 28px;
+  animation: startupTextIn .5s .1s both;
+}
+
+.startup-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1px, .45vw, 6px);
+  margin: 0 auto;
+  padding: 10px 0 17px;
+  color: #f7f1ff;
+  font-family: var(--font);
+  font-size: clamp(38px, 8.3vw, 88px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: clamp(1px, .45vw, 6px);
+  white-space: nowrap;
+  text-shadow:
+    0 0 9px rgba(202, 160, 255, .85),
+    0 0 28px rgba(151, 72, 255, .75),
+    0 0 65px rgba(123, 45, 230, .48);
+}
+
+.startup-logo span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(22px) scale(.82);
+  filter: blur(8px);
+  animation: startupLetter .42s cubic-bezier(.16, .84, .32, 1) forwards;
+}
+
+.startup-logo span:nth-of-type(1) { animation-delay: .22s; }
+.startup-logo span:nth-of-type(2) { animation-delay: .29s; }
+.startup-logo span:nth-of-type(3) { animation-delay: .36s; }
+.startup-logo span:nth-of-type(4) { animation-delay: .49s; }
+.startup-logo span:nth-of-type(5) { animation-delay: .56s; }
+.startup-logo span:nth-of-type(6) { animation-delay: .63s; }
+.startup-logo span:nth-of-type(7) { animation-delay: .70s; }
+.startup-logo span:nth-of-type(8) { animation-delay: .83s; }
+.startup-logo span:nth-of-type(9) { animation-delay: .90s; }
+
+.startup-logo i {
+  display: block;
+  width: clamp(7px, 1.3vw, 17px);
+  flex: 0 0 clamp(7px, 1.3vw, 17px);
+}
+
+.startup-underline {
+  position: relative;
+  width: min(440px, 68vw);
+  height: 2px;
+  margin: 5px auto 22px;
+  overflow: hidden;
+  background: rgba(164, 103, 255, .13);
+  box-shadow: 0 0 14px rgba(151, 72, 255, .24);
+}
+
+.startup-underline span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a66bff 25%,
+    #f0dcff 50%,
+    #873dff 75%,
+    transparent
+  );
+  transform: translateX(-110%);
+  animation: startupSweep 1.05s .85s ease-in-out forwards;
+  box-shadow: 0 0 18px #a66bff;
+}
+
+.startup-status {
+  font-size: 9px;
+  letter-spacing: 4px;
+  animation: startupTextIn .55s 1s both;
+}
+
+.startup-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vw, 590px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(151, 72, 255, .09);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.88);
+  pointer-events: none;
+  animation: startupOrbit 5s linear infinite;
+}
+
+.startup-orbit-two {
+  width: min(86vw, 730px);
+  border-color: rgba(151, 72, 255, .055);
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+.startup-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 35px 20px;
+  background:
+    radial-gradient(ellipse at 50% 8%, rgba(124, 54, 205, .2), transparent 48%),
+    radial-gradient(ellipse at 50% 100%, rgba(237, 23, 76, .09), transparent 42%),
+    #08070e;
+  animation: welcomeScreenIn .8s ease both;
+}
+
+.welcome-screen[hidden],
+#site-home[hidden],
+.startup-screen[hidden] {
+  display: none !important;
+}
+
+.welcome-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .17;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(174, 132, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(174, 132, 255, .08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+}
+
+.welcome-card {
+  position: relative;
+  width: min(680px, 100%);
+  padding: clamp(28px, 6vw, 58px) clamp(20px, 6vw, 58px);
+  text-align: center;
+  border: 1px solid rgba(165, 111, 255, .25);
+  background: linear-gradient(145deg, rgba(24, 17, 37, .88), rgba(10, 9, 16, .94));
+  box-shadow:
+    0 25px 100px rgba(0, 0, 0, .48),
+    0 0 55px rgba(132, 63, 224, .1),
+    inset 0 1px rgba(255,255,255,.045);
+  animation: welcomeCardIn .8s .08s both;
+}
+
+.welcome-topline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: #bda1e9;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.welcome-topline span {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #985bdf);
+}
+
+.welcome-topline span:last-child {
+  transform: rotate(180deg);
+}
+
+.welcome-emblem {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 27px auto 22px;
+  border: 1px solid rgba(177, 126, 255, .6);
+  color: #fff;
+  background: radial-gradient(circle, rgba(153, 75, 255, .28), rgba(153, 75, 255, .04));
+  box-shadow:
+    0 0 28px rgba(152, 75, 255, .25),
+    inset 0 0 18px rgba(152, 75, 255, .15);
+  font-size: 31px;
+  font-weight: 800;
+}
+
+.welcome-emblem span {
+  margin-left: -2px;
+  color: #bb91ff;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.welcome-overline {
+  color: var(--red-light);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.welcome-card h1 {
+  margin: 17px 0 20px;
+  color: var(--white);
+  font-size: clamp(34px, 6.5vw, 58px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -1.7px;
+}
+
+.welcome-card h1 span {
+  color: #b88aff;
+  text-shadow:
+    0 0 12px rgba(170, 112, 255, .65),
+    0 0 34px rgba(130, 60, 220, .4);
+}
+
+.welcome-rule {
+  width: 90px;
+  height: 2px;
+  margin: 0 auto 23px;
+  background: rgba(152, 75, 255, .2);
+  overflow: hidden;
+}
+
+.welcome-rule span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #a66bff, #fff, #a66bff, transparent);
+  animation: welcomeRule 2.4s ease-in-out infinite;
+}
+
+.welcome-description {
+  max-width: 510px;
+  margin: 0 auto;
+  color: #d0cbd9;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.welcome-note {
+  margin: 15px auto 28px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.welcome-button {
+  min-height: 52px;
+  min-width: min(300px, 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 0 25px;
+  border: 1px solid rgba(205, 174, 255, .35);
+  color: #fff;
+  background: linear-gradient(110deg, #7229c7, #9b43e8 55%, #6c28b8);
+  box-shadow:
+    0 0 24px rgba(139, 66, 221, .25),
+    inset 0 1px rgba(255,255,255,.16);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.welcome-button b {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.welcome-button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(229, 208, 255, .75);
+  box-shadow: 0 8px 35px rgba(139, 66, 221, .42);
+}
+
+.welcome-button:focus-visible {
+  outline: 2px solid #d9baff;
+  outline-offset: 4px;
+}
+
+.welcome-footer {
+  margin-top: 30px;
+  color: #777084;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+@keyframes startupLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(.82);
+    filter: blur(8px);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.04);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes startupSweep {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes startupContentIn {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes startupTextIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes startupOrbit {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg) scale(.88);
+  }
+}
+
+@keyframes welcomeScreenIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes welcomeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcomeRule {
+  0%, 100% { transform: translateX(-70%); }
+  50% { transform: translateX(70%); }
+}
+
+@media (max-width: 520px) {
+  .startup-kicker {
+    margin-bottom: 22px;
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .startup-logo {
+    font-size: clamp(30px, 8.2vw, 44px);
+    letter-spacing: 1px;
+  }
+
+  .startup-status {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .welcome-card {
+    padding: 30px 20px;
+  }
+
+  .welcome-card h1 {
+    font-size: clamp(32px, 9vw, 43px);
+  }
+
+  .welcome-description {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .startup-logo span,
+  .startup-underline span,
+  .startup-orbit,
+  .startup-inner,
+  .startup-kicker,
+  .startup-status,
+  .welcome-screen,
+  .welcome-card,
+  .welcome-rule span {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

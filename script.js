@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
       welcomeScreen.hidden = false;
     }, 1000);
 
-  }, 4500);
+  }, 4000);
 
   // Open the original homepage when ENTER is clicked.
   enterButton.addEventListener("click", () => {

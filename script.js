@@ -472,10 +472,24 @@
         margin: 14px auto 18px;
       }
 
-      /* Masquer uniquement les boutons du haut
-         lorsque l'écran de bienvenue est affiché. */
-      body.pain-welcome-active .pain-nav-language {
+      /* Pendant l'accueil, cacher UNIQUEMENT les petits boutons de la navbar.
+         Les boutons EN / FR du bas de la carte de bienvenue restent visibles. */
+      body.pain-welcome-active .navbar .pain-language-switch,
+      body.pain-welcome-active .navbar [data-language],
+      body.pain-welcome-active .navbar [data-lang],
+      body.pain-welcome-active .navbar #language-en,
+      body.pain-welcome-active .navbar #language-fr {
         display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+
+      /* Ne jamais masquer le sélecteur placé en bas de la bienvenue. */
+      body.pain-welcome-active #welcome-screen .pain-welcome-language,
+      body.pain-welcome-active .welcome-card .pain-welcome-language {
+        display: flex !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
       }
 
       @media(max-width:700px) {
@@ -578,7 +592,6 @@
         startStatistics();
       }
 
-      document.body.classList.remove("pain-welcome-active");
       return;
     }
 
@@ -608,18 +621,19 @@
       welcome.hidden = true;
       home.hidden = false;
 
-      document.body.classList.remove("intro-active");
-      document.body.classList.remove("pain-welcome-active");
+      document.body.classList.remove(
+        "pain-welcome-active",
+        "intro-active"
+      );
 
       startStatistics();
       return;
     }
 
+    document.body.classList.add("pain-welcome-active");
     startup.hidden = false;
     welcome.hidden = true;
     home.hidden = true;
-
-    document.body.classList.remove("pain-welcome-active");
 
     window.setTimeout(() => {
       startup.classList.add("is-leaving");
@@ -627,10 +641,7 @@
       window.setTimeout(() => {
         startup.hidden = true;
         welcome.hidden = false;
-
-        /* Masquer les boutons du haut uniquement ici. */
         document.body.classList.add("pain-welcome-active");
-
       }, 1000);
 
     }, 4000);
@@ -643,9 +654,11 @@
       welcome.hidden = true;
       home.hidden = false;
 
-      /* Réafficher les boutons du haut après l'entrée. */
-      document.body.classList.remove("pain-welcome-active");
-      document.body.classList.remove("intro-active");
+      /* Après ENTER, les contrôles de langue de la navbar réapparaissent. */
+      document.body.classList.remove(
+        "pain-welcome-active",
+        "intro-active"
+      );
 
       window.scrollTo({
         top: 0,

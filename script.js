@@ -1,4 +1,3 @@
-
 /* =========================================================
    ☠️ THE PAIN MD — MAIN SCRIPT
    Global language system + navigation intro + live statistics
@@ -473,6 +472,12 @@
         margin: 14px auto 18px;
       }
 
+      /* Masquer uniquement les boutons du haut
+         lorsque l'écran de bienvenue est affiché. */
+      body.pain-welcome-active .pain-nav-language {
+        display: none !important;
+      }
+
       @media(max-width:700px) {
         .navbar .pain-language-switch {
           margin-left: auto;
@@ -573,6 +578,7 @@
         startStatistics();
       }
 
+      document.body.classList.remove("pain-welcome-active");
       return;
     }
 
@@ -603,6 +609,7 @@
       home.hidden = false;
 
       document.body.classList.remove("intro-active");
+      document.body.classList.remove("pain-welcome-active");
 
       startStatistics();
       return;
@@ -612,12 +619,18 @@
     welcome.hidden = true;
     home.hidden = true;
 
+    document.body.classList.remove("pain-welcome-active");
+
     window.setTimeout(() => {
       startup.classList.add("is-leaving");
 
       window.setTimeout(() => {
         startup.hidden = true;
         welcome.hidden = false;
+
+        /* Masquer les boutons du haut uniquement ici. */
+        document.body.classList.add("pain-welcome-active");
+
       }, 1000);
 
     }, 4000);
@@ -630,6 +643,8 @@
       welcome.hidden = true;
       home.hidden = false;
 
+      /* Réafficher les boutons du haut après l'entrée. */
+      document.body.classList.remove("pain-welcome-active");
       document.body.classList.remove("intro-active");
 
       window.scrollTo({
